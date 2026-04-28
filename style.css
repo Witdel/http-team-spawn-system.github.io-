@@ -1,0 +1,145 @@
+body {
+  margin: 0;
+  font-family: system-ui;
+  color: #1f2937;
+  background: linear-gradient(
+      rgba(255,255,255,0.9),
+      rgba(255,255,255,0.95)
+    ),
+    url("https://images.unsplash.com/photo-1522383225653-ed111181a951?q=80&w=1920&auto=format&fit=crop");
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+/* 🌸 sakura container */
+.sakura {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* leaf */
+.sakura span {
+  position: absolute;
+  display: block;
+  width: 12px;
+  height: 12px;
+  background: pink;
+  border-radius: 50%;
+  opacity: 0.7;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-10%) translateX(0) rotate(0deg);
+  }
+  100% {
+    transform: translateY(110vh) translateX(50px) rotate(360deg);
+  }
+}
+
+/* header */
+.topbar {
+  text-align: center;
+  padding: 20px;
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(10px);
+}
+
+/* main */
+main {
+  max-width: 900px;
+  margin: auto;
+  padding: 20px;
+}
+
+/* post */
+.post {
+  background: rgba(255,255,255,0.85);
+  padding: 20px;
+  margin-bottom: 25px;
+  border-radius: 15px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  transition: 0.3s;
+}
+
+/* ✨ hover */
+.post:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+/* 🎯 reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: 0.6s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+img {
+  width: 100%;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.note {
+  background: #e0f2fe;
+  padding: 10px;
+  border-left: 4px solid #38bdf8;
+  margin-top: 10px;
+}
+
+.warn {
+  background: #fee2e2;
+  padding: 10px;
+  border-left: 4px solid #ef4444;
+  margin-top: 10px;
+}
+
+.code-box {
+  position: relative;
+  margin-top: 10px;
+}
+
+.code-box button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #f472b6;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+}
+
+pre {
+  background: #020617;
+  color: #e2e8f0;
+  padding: 15px;
+  border-radius: 10px;
+  overflow-x: auto;
+}
+
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

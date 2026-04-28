@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Team Spawn System</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+</head>
+
+<body>
+
+<!-- 🍃 Sakura layer -->
+<div class="sakura"></div>
+
+<header class="topbar">
+  <h1>Team Spawn System</h1>
+</header>
+
+<main>
+
+<section class="post reveal">
+<h2>1. เพิ่ม Team</h2>
+<img src="images/AddTeam.png">
+</section>
+
+<section class="post reveal">
+<h2>2. ตั้ง Property</h2>
+<img src="images/FixPropty.png">
+<div class="note">ตั้ง AutoAssignable = false</div>
+</section>
+
+<section class="post reveal">
+<h2>3. ตั้งชื่อ + สีทีม</h2>
+<div class="grid">
+  <img src="images/FixName.png">
+  <img src="images/FixName2.png">
+</div>
+<div class="warn">⚠️ สีทีมต้องไม่ซ้ำกัน</div>
+</section>
+
+<section class="post reveal">
+<h2>4. เพิ่ม Spawn</h2>
+<img src="images/Spawn.png">
+</section>
+
+<section class="post reveal">
+<h2>5. ปิด Neutral</h2>
+<img src="images/NeutralOff.png">
+</section>
+
+<section class="post reveal">
+<h2>6. ตั้ง TeamColor</h2>
+<img src="images/ChangTeamColer.png">
+</section>
+
+<section class="post reveal">
+<h2>7. เพิ่ม Script</h2>
+<img src="images/AddScript.png">
+</section>
+
+<section class="post reveal">
+<h2>8. โค้ด</h2>
+<img src="images/FixScript.png">
+
+<div class="code-box">
+<button onclick="copyCode(this)">Copy</button>
+
+<pre><code class="lua" id="code">local Players = game:GetService("Players")
+local Teams = game:GetService("Teams")
+
+local TEAM_NAME = "ชื่อทีมของคุณ"
+
+local function getOrCreateTeam()
+    local team = Teams:FindFirstChild(TEAM_NAME)
+    
+    if not team then
+        team = Instance.new("Team")
+        team.Name = TEAM_NAME
+        team.TeamColor = BrickColor.new("Bright green")
+        team.AutoAssignable = false
+        team.Parent = Teams
+    end
+    
+    return team
+end
+
+local teamRef = getOrCreateTeam()
+
+Players.PlayerAdded:Connect(function(player)
+    player.Team = teamRef
+    player.Neutral = false
+    
+    local fixed = false
+    
+    player.CharacterAdded:Connect(function()
+        if not fixed then
+            fixed = true
+            task.defer(function()
+                player:LoadCharacter()
+            end)
+        end
+    end)
+end)</code></pre>
+</div>
+
+<div class="warn">⚠️ สคริปต์นี้เป็นเพียงการย้ายทีมเบื้องต้น</div>
+
+</section>
+
+</main>
+
+<script src="script.js"></script>
+<script>hljs.highlightAll();</script>
+
+</body>
+</html>
